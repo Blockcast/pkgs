@@ -4,12 +4,14 @@ Blockcast's Talos package and signed-installer build source. **Use `main` for
 new builds.** It consolidates the former `ci/talos-v1.14.0` production line
 with the build guards, Harbor promotion, and registry fixes maintained on main.
 
-The deployed pairing remains Talos **v1.14.0**, Linux **6.18.48**. This draft
-tracks Linux **6.18.60** (CVE-2026-98432 fix, stable backport a47406c769f7 of
-upstream e3f33b0a1d89, first in 6.18.56; BLO-50264) in `Pkgfile`; it has not
-been built or deployed. Kernel dispatches derive their tag from that pairing.
-Installer dispatches require explicit matching inputs; for a ct6 base, pass the extension explicitly:
-`ghcr.io/blockcast/amt-kmod:v1.14.0`. Use fresh output tags for rebuilds;
+The deployed pairing is Talos **v1.14.0**, Linux **6.18.60** (CVE-2026-98432 fix,
+stable backport a47406c769f7 of upstream e3f33b0a1d89, first in 6.18.56; BLO-50264).
+`Pkgfile` on this branch pairs Talos **v1.14.8** with Linux **6.18.67**: upstream
+`siderolabs/pkgs` release-1.14 at `192ef25` (`v1.14.0-70-g192ef25`, the `PKGS` pin of
+Talos v1.14.8), plus the Blockcast kernel config, signing and multicast options. It
+has not been deployed. Kernel dispatches derive their tag from that pairing.
+Installer dispatches require explicit matching inputs; pass the extension explicitly
+(the amt-kmod built for this kernel, not `ghcr.io/blockcast/amt-kmod:v1.14.0`). Use fresh output tags for rebuilds;
 Harbor promotion refuses to overwrite an existing different digest by default.
 
 The build sequence is `build-ct6-mroute-kernel.yml`, `build-amt-installer.yml`,
