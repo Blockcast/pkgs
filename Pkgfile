@@ -1,11 +1,11 @@
-# syntax = ghcr.io/siderolabs/bldr:v0.6.4
+# syntax = ghcr.io/siderolabs/bldr:v0.6.5
 
 format: v1alpha2
 
 vars:
-  TOOLCHAIN_MUSL_IMAGE: ghcr.io/siderolabs/toolchain-musl:v1.14.0-4-gebafe88
+  TOOLCHAIN_MUSL_IMAGE: ghcr.io/siderolabs/toolchain-musl:v1.14.0-9-g74055fa
   TOOLS_PREFIX: ghcr.io/siderolabs/
-  TOOLS_REV: v1.14.0-8-g9776960
+  TOOLS_REV: v1.14.0-13-g8e313ce
   LLVM_IMAGE: ghcr.io/siderolabs/llvm
   RUSTC_IMAGE: ghcr.io/siderolabs/rustc:v1.14.0
 
@@ -15,10 +15,10 @@ vars:
   cni_sha512: 5811fb14786f1f9d9e40741ce337449ce329e14e04213bc660102eb470150f24026e59caec480572e37d0e3e6e6518737f3cc7ac462c47034d0737283ec532f9
 
   # renovate: datasource=github-tags depName=containerd/containerd
-  containerd_version: v2.3.6
-  containerd_ref: ee2735368117d2eb259779949d5e75cdafec9761
-  containerd_sha256: b4b407c64e11a22549b14c47857ac0e02e9f47f8cfc28924e9aa04a0adcaa883
-  containerd_sha512: 47e13e5442fbf25f37faca76882aad58a927ff2fc0cdb5cd41b1ab75204a5e02269220709da5b1c0a4dd588d5a8b61132219c83eabd3bd7a4a64e6ff7f22ac72
+  containerd_version: v2.3.8
+  containerd_ref: 016b29729935b9c36a2c20a88ec3a648f8550e2f
+  containerd_sha256: e57da2563c8cc40134cf0123c1acfa50eac33f564159baef1e0e3603f9280191
+  containerd_sha512: 5303fffe7bb381c82459eb713a6ebd0563c91cabf7a65857c534ab86909ea707eea29dcf172ca319e2c2d041212f5ad70273e1024fc4f55949c4eb6505f8a6cc
 
   # renovate: datasource=github-tags depName=kdave/btrfs-progs
   btrfsprogs_version: 6.19.1
@@ -26,9 +26,9 @@ vars:
   btrfsprogs_sha512: ece500bf512a7970bd6a611c4f74aa3f7285eb55b86987fb8a21bc82cb7d0b1e6b683d02efc34ec8c4ff7f6d620b5ec12ef277af0d6d831586f9f70087355ca9
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/utils/cryptsetup/cryptsetup.git
-  cryptsetup_version: 2.8.7
-  cryptsetup_sha256: a06d2418182e6c86695e75b9df48bc74a56ff24ec7dcbe8ab93c753e2d47b20d
-  cryptsetup_sha512: dad83bca2b53c38b0ddd8e5a1b1def7fa28ab2d00313ae69c8c229dcb73fcbb810592a05d9121c794b903a4bb140064ed33d73b5c2ff61ce4db2346174a195d5
+  cryptsetup_version: 2.8.9
+  cryptsetup_sha256: c9b565f853e85e5915275cf33662160d599bd946592b551dab5100d0d5866bcf
+  cryptsetup_sha512: ed4646906699e3e228b2dba000b0637f57710f30cd3dfb5d2aac35fa81b2ea8cae424dacb2e9c1f136a76d7d65e6a13c59ce392426c60893396ead00a6a60fb5
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=dosfstools/dosfstools
   dosfstools_version: 4.2
@@ -36,9 +36,9 @@ vars:
   dosfstools_sha512: 3cc0808edb4432428df8a67da4bb314fd1f27adc4a05754c1a492091741a7b6875ebd9f6a509cc4c5ad85643fc40395b6e0cadee548b25cc439cc9b725980156
 
   # renovate: datasource=github-tags extractVersion=^drbd-(?<version>.*)$ depName=LINBIT/drbd
-  drbd_version: 9.3.4
-  drbd_sha256: a2de4b7ffc43fdabad01b0bf7283b910eb6401b0f788e33a65ae94fc0588545c
-  drbd_sha512: 17c06d5d9d8d8563e34cd8796334754fbfc52821a06eba0779b3ce9cc06c458623f639079316c65fe09bc2a953ce8ae5e10be0c7e4dfcc4797427e085bdfdf1c
+  drbd_version: 9.3.5
+  drbd_sha256: 9153b96feb3c9e47ad3de31c2eb0f8b5f6ae0486ff6fcad55a3738cb75831ea1
+  drbd_sha512: 295a120cdc0d145ebe87b9e1461cb03b5c7685830b79d4c834e551a21a905f948daa7716ca7f4fd0494cfe7f66f6159ddbb1707543e1be9ba1f1af8138874704
 
   # renovate: datasource=git-tags depName=git://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git
   e2fsprogs_version: v1.47.4
@@ -104,11 +104,11 @@ vars:
   kspp_sha512: 2b40c41ed0347a339053aef61c838b5131dd583fb0d1ac8f3361040361ba868724ad16dfdc13023ff2b0f51f32c0aba605316d5d76f9fc6c1d50d90b4ceedead
 
   # The Talos release paired with this kernel; workflow tags derive from it.
-  talos_version: v1.14.0
+  talos_version: v1.14.8
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  linux_version: 6.18.60
-  linux_sha256: 3c2f44ef6acc021a7ad444d9a2e6ec1ef488ff09368793d0004a6080f69d621e
-  linux_sha512: 341e1829a74d75d3fc6a148abdc075aa25dce6d45d61f8431aa1ca1b072a3c5b8782e19d5cc59e98986d7e0d6aea0b90efe8ade6bb76f6adcd2c8a9ec6dfb7f2
+  linux_version: 6.18.67
+  linux_sha256: 5101aecb9198c8153f6915b5f5186333b8e5f01b7f19ae465f39c14dc3a0a54c
+  linux_sha512: 5771477f76df3be6476d9fe9866f79084876cc902d6bf0f7c53934234f3aec2782571687ec68ce94e33cc1b971b77d9b4550a20c66ab213728266b6f0700a06c
 
   # renovate: datasource=git-tags extractVersion=^libaio-(?<version>.*)$ depName=https://pagure.io/libaio.git
   libaio_version: 0.3.113
@@ -116,9 +116,9 @@ vars:
   libaio_sha512: 65c30a102433bf8386581b03fc706d84bd341be249fbdee11a032b237a7b239e8c27413504fef15e2797b1acd67f752526637005889590ecb380e2e120ab0b71
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=libarchive/libarchive
-  libarchive_version: 3.8.9
-  libarchive_sha256: 888c934f9d95648ecb9163dc8e23ab80a476ecb81a8f1154704a227b5b676dde
-  libarchive_sha512: f37425417a9e3fdc194a2b892137452ddba6601c69e822598692d4d776c573a90e70aac4598d47c915615facc45d0c83fc46c24856ddf04afd7494b63bb9f137
+  libarchive_version: 3.8.11
+  libarchive_sha256: a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2
+  libarchive_sha512: 7e9145c51d389ae5fa4e64c9a791dcbe4960ae064ebefa40d73d6079180af17795d7d0f9dffc939f9d050b9be2669f45115bb89a9466f43617e731edab57ccf1
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://git.savannah.gnu.org/attr.git
   libattr_version: 2.6.0
@@ -171,9 +171,9 @@ vars:
   nftables_sha512: 8d0a833d0ae2b6ac82e0da8bb74ffb69679e49a938b86a75d4ee3d81343400a95fe064cf95d60d22df30370779e524b31497a9c89a516d9bff645f3f83bb6bb1
 
   # renovate: datasource=github-releases extractVersion=^v(?<version>.*)$ depName=tukaani-project/xz
-  xz_version: 5.8.3
-  xz_sha256: fff1ffcf2b0da84d308a14de513a1aa23d4e9aa3464d17e64b9714bfdd0bbfb6
-  xz_sha512: c288f436b211031ca122e9169d85403d4ab8b0500a6542b2d9ba101587e04a4358ab5509f5d15cc7899f1ab3e0118567866ca0508f880007b4af802dedd7068d
+  xz_version: 5.8.5
+  xz_sha256: 753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2
+  xz_sha512: 4fb7d2b086786e2d42faddc5afd48e644306a9352efed282e8c40a963e18090fdb0951f6ac0a300241001113cdae231fe1565ed8e00132b1f16afbf5d70bd598
 
   # NOTE: keep in sync with the libpathrs version required by runc: https://github.com/opencontainers/runc/blob/release-1.5/script/build-libpathrs.sh
   # renovate: datasource=github-releases depName=cyphar/libpathrs
@@ -188,9 +188,9 @@ vars:
 
   # NOTE: let's keep this in sync with runc: https://github.com/opencontainers/runc/blob/release-1.5/script/release_build.sh#L22
   # renovate: datasource=github-tags extractVersion=^v(?<version>.*)$ depName=seccomp/libseccomp
-  libseccomp_version: 2.6.0
-  libseccomp_sha256: 83b6085232d1588c379dc9b9cae47bb37407cf262e6e74993c61ba72d2a784dc
-  libseccomp_sha512: 9039478656d9b670af2ff4cb67b6b1fa315821e59d2f82ba6247e988859ddc7e3d15fea159eccca161bf2890828bb62aa6ab4d6b7ff55f27a9d6bd9532eeee1b
+  libseccomp_version: 2.6.2
+  libseccomp_sha256: 6b845d352c6d7887d8d134c43d86850d40f5dcee11ad1675c18197ae4d869d42
+  libseccomp_sha512: fffad60003ba2e098d0a3e7df6bf194eaf38fd597b0711c02c9c52e5263f680a1effbc34e11d9b200691b60784e911fc08c21f0b478f964cc185e8a1c86f9bd8
 
   # renovate: datasource=github-tags extractVersion=^libucontext-(?<version>.*)$ depName=kaniini/libucontext
   libucontext_version: 1.5.2
@@ -203,14 +203,14 @@ vars:
   liburcu_sha512: 53c28821dabfc1e8803c4299f6a9e589c9949d0062dd8aaa4aabb6d77641dfbd2b2c035c50680991d9f228499c12b9b23469044726a6ffce5e84f21f17cabff3
 
   # renovate: datasource=git-tags depName=git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
-  linux_firmware_version: 20260916
-  linux_firmware_sha256: 5f129e0d520b9e4e7e019130ba1cd18ab0ff59e9664ea1230532ce174e940ca1
-  linux_firmware_sha512: e459f57702301cb9b97bbb7e7d2cdd20687618d0a9cfed12ffebe2055edac8bb097f0a58cc20438647ff99fce64e1f54e22fa4b7e1597f58e42fb055107a9032
+  linux_firmware_version: 20261124
+  linux_firmware_sha256: 2bc15eee320f92faa27f7587edd018b8d316d663e08dc49d84c7367e625add3a
+  linux_firmware_sha512: 83b2135e9bce7ccd9c5ffa26b183ca096f1c148986b27e6ecb9ff850de9274f7829e802c540845797caf3031982ba58b9875d23268e062e95d4877368cbf7866
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=git://sourceware.org/git/lvm2.git
-  lvm2_version: 2_03_42
-  lvm2_sha256: 352703ef5b72ebb22d4f250284a29b89fe64d4049c6bf64c693f9af486c8081e
-  lvm2_sha512: 0d65f37521eb6a472011aee52a72a4e65a14ce71050aac04451a01f84e177282d6a4bdc3db0807f360101824a399803bedb93aa1c6dc894c0ae8347a35a68f29
+  lvm2_version: 2_03_44
+  lvm2_sha256: 42f829927d2d459f5733fcdb38a5bf2455a8b84072193092450a9c69d6596eca
+  lvm2_sha512: 6dea4cb0d21fff65a8c84ac6cf00a1080547a19c88bab8b2203888c7fb9428447373e33f78566a7abdaf93778ee1d2459c74b545537f9c4a818bc128e4297013
 
   # renovate: datasource=github-releases extractVersion=^mdadm-(?<version>.*)$ depName=md-raid-utilities/mdadm
   mdadm_version: 4.6
@@ -228,18 +228,18 @@ vars:
   mtools_sha512: 30e75cd85916b7c5b81e667fec1e47f19c024a988a643e8fa8ddd4a20b96c58d29c528d033548f9a603119835e414ea6fc671b3dafa08f50b9192991276d2447
 
   # renovate: datasource=custom.nvidia-driver-lts depName=nvidia-driver-lts
-  nvidia_driver_lts_version: 580.178.04
-  nvidia_driver_lts_arm64_sha256: 8e55dfbe85b1aa9fbd2e323ed203470ebf6001f614d1f8cb4fa0671ea979a557
-  nvidia_driver_lts_arm64_sha512: 05fac615240326349e2cc3c999f1a0d2181a0cc88ece6f28b964a16ef70f9d23cc7b4c76cb478a4345f0587de5e9f43a746f7070a8babee91fb9803a9e938fe2
-  nvidia_driver_lts_amd64_sha256: 269bfbc57d176ea21eede622a5c638c84354ed70ffcc3d092679ce10d3fef409
-  nvidia_driver_lts_amd64_sha512: 4cab88f79734f32bbf3a2bdf988bb30585f15802063f9244b209c57735cf44cd8275f07886a919736a644166467db1f0ff6bcfe861ebd9c689d4833a0ccd2645
+  nvidia_driver_lts_version: 580.196.07
+  nvidia_driver_lts_arm64_sha256: 0e88699e3fd99d9ea082a18d646553cbb3247220a54a868338e7df1a1e6aef1f
+  nvidia_driver_lts_arm64_sha512: e011d7aa03edec14b416e3d2f97a6426efb8e1ab0f4d73a0098ca310a597dbcc19797e97d99e60f61178aae119377928f77988ddd75765375057d25fea87b8ab
+  nvidia_driver_lts_amd64_sha256: 8e2e71cc51a366331b7318b9b1d9d516918d1f46949baf722882ac77b7264df2
+  nvidia_driver_lts_amd64_sha512: 8e75c75160bfb4ed1bedfdfcd3def0d11afd396dadacda87b34f3eb60a4f49368dae651666b6cc2f17b7d1b57702d89cb29cafb1948423336a6d728f1207a3fc
 
   # renovate: datasource=custom.nvidia-driver-production depName=nvidia-driver-production
-  nvidia_driver_production_version: 595.91.07
-  nvidia_driver_production_arm64_sha256: f0833df649a72c7cb675a179add564b8f8ed76c2e83faa9f1161f101d82b4fd3
-  nvidia_driver_production_arm64_sha512: 1ad7b483dd576ed49ade0427232b3259cccd030a3d8e937110ec3f850fcd84e7004a563761144f2420bf54e96686ab26e758e857e5b95e2ee80786856ab10607
-  nvidia_driver_production_amd64_sha256: 93e0487897e843be767a3d259dffea8ac32dffff846e83df8d3abbf30be754ae
-  nvidia_driver_production_amd64_sha512: a7cb28e9025218ea72bb868b3927f5ef08f790a9427de13db2678c3488dce689c6dde788f1162eeb809d99b43ee3b44ebe8688c63033a481d8973b328189d274
+  nvidia_driver_production_version: 595.112.07
+  nvidia_driver_production_arm64_sha256: 686e073b3e38e698353ddaed68495fc000c76ce1a5d75a70a7eacee6f763e4c8
+  nvidia_driver_production_arm64_sha512: c97d1d3a04eac0026db6db5e88df85f35dd013ca87fc60e1c59bd54409a5383ccf033549a23d1191059415bba76a32d3daed51a19978b9bc055bc114c5173398
+  nvidia_driver_production_amd64_sha256: 3ea206a1f7536703bec86fa83708dcbe153aada74f63c83ebeb5bc3995508f49
+  nvidia_driver_production_amd64_sha512: d5c63603800ffd4e77b8a3579cc07999a47e543578a3e9688ca9d0c8d12cffb2159e239dddbbee1b11f828f2a26d8fe4f21afa56b62386c0fa793450e457fd90
 
   # renovate: datasource=github-releases depName=vmware/open-vmdk
   open_vmdk_version: v0.3.13
@@ -262,15 +262,15 @@ vars:
   glib_sha512: af6ba2f0832916e92338b809b7f4b34e0b02d58d68f216c2dfe9cb0e7b8944d70116a81e1e58fc0f18abceff168d2367817fd4d2ee3e0674dcbb83edc430ed6e
 
   # renovate: datasource=git-tags extractVersion=^v(?<version>.*)$ depName=https://github.com/qemu/qemu.git
-  qemu_version: 11.1.0
-  qemu_sha256: 6ee1d1a61f68212476b27108c26da5f449dc09b626d42f8279ba0dc2e08fa858
-  qemu_sha512: 17009c49b1a4f35b150f98c7c3955cb44bf9c63593f124276b328da97568f600724b8f26759fbac88e96e814bda389491713e34b3aae53fa515277f5a868ea5a
+  qemu_version: 11.1.3
+  qemu_sha256: 5a8289c7940dc77d3873c81a6c29ba3afe1446fc9d36e77fa1658cdbecb84b22
+  qemu_sha512: 6bcade0af849e6a7f124e2b07d07e8a6e1fd160dcdc7f3c9c968cbdbc8922b2ddfa68493105ac14516f8eea83db6ef4dba07cc6776a61aa023508b31e53b9ef7
 
   # renovate: datasource=github-tags depName=opencontainers/runc
-  runc_version: v1.5.2
-  runc_ref: 29dd3dc2b13b4123162e5fe132504bb4b15569f1
-  runc_sha256: 46eba094e45fc37d96a1b1dc150971fe8d076d6e23bae09dd35443141bed31a1
-  runc_sha512: b7323cd1b2bdc0d12f172c4ce2957d31845a4c97390e0ec0d3333bb766ef117f25c47cd4546ab22b0287a8e6da816100638636379bdd044634599a6918a9cb77
+  runc_version: v1.5.3
+  runc_ref: 46365c62967c76a765a5e347f48f0c7b3b571fe9
+  runc_sha256: b46692550bfd6a6d69e15068d153446dfd401810809eecb767481fba90561b59
+  runc_sha512: d10d1dd8eafb72b16c7fb54f1b60549dd1475c4e3e47f51363eab700281243bc980cc967a20c1d8dec038a94a893f8a1b00eb0c6aec7bbd2052aaa2e5331f403
 
   # renovate: datasource=git-tags extractVersion=^tag-(?<version>.*)$ depName=git://repo.or.cz/socat.git
   socat_version: 1.8.1.3
@@ -329,8 +329,8 @@ vars:
   gdrcopy_sha512: c717f118eff8cd5a8dc35613c3881818f8b71dc493461dd0151ce7c882f8e2c2d852e22733fab4e2bec57219e10eec874c11b4fad90dd4815ae572840ed19d28
 
   # renovate: datasource=github-releases depName=NVIDIA/gds-nvidia-fs
-  gds_nvidia_fs_version: v2.29.4
-  gds_nvidia_fs_sha256: 6936aeacfb519a1d6fe66e16281799c20ffe177c2022f831d29f90895f11e339
-  gds_nvidia_fs_sha512: c946689b37e1bdcc1835d9500a44f31973a25a630e37fb7e0b02dd9e046849e46a698a2fa6408dfd0a3abe52173970db049c7a38514f01d61ee73185071c072a
+  gds_nvidia_fs_version: v2.31.5
+  gds_nvidia_fs_sha256: 63df520c725d9430a2de91d9c6d3f7fe9371b7d0154e392c90850c1776627533
+  gds_nvidia_fs_sha512: d68997c74e84174c246f1cacb4fad3db2a3df541f20ddecf140bed035eaafacfde384ae66930d1b3992a795efb01fe7c216ce84ec83c275f6b2894a6045a717a
 labels:
   org.opencontainers.image.source: https://github.com/siderolabs/pkgs

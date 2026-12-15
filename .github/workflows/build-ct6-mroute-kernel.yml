@@ -62,6 +62,19 @@ jobs:
           echo "DOCKER_HOST=${DOCKER_HOST:-<unset; default>}"
           docker version
 
+      # The kernel build tree (ThinLTO, DWARF4 + BTF) peaked at 25.5 GB of
+      # /var/lib/docker in linux-amt's measurement of the same compile; a hosted
+      # runner's root fs has less free than that, and linux-amt run 27596021488
+      # died of a full disk on ubuntu-latest. Drop preinstalled SDKs this job
+      # never uses before buildx starts.
+      - name: Free hosted runner disk
+        run: |
+          set -euo pipefail
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          df -h /
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
