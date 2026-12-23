@@ -167,6 +167,12 @@ jobs:
           grep -qxF kernel/fs/binfmt_misc.ko hack/modules-amd64.txt \
             || echo kernel/fs/binfmt_misc.ko >> hack/modules-amd64.txt
 
+          # i915 for GPU nodes: the kernel builds it as a module, but upstream's allowlist omits it.
+          # No GPU firmware ships. Pre-Gen12, Tiger Lake, Rocket Lake and Alder Lake-S GPUs run without it
+          # (no runtime PM, since DMC is missing too); other i915 GPUs need linux-firmware's i915/ directory.
+          grep -qxF kernel/drivers/gpu/drm/i915/i915.ko hack/modules-amd64.txt \
+            || echo kernel/drivers/gpu/drm/i915/i915.ko >> hack/modules-amd64.txt
+
       - name: Resolve dind socket
         run: |
           set -euo pipefail
