@@ -168,6 +168,8 @@ jobs:
             || echo kernel/fs/binfmt_misc.ko >> hack/modules-amd64.txt
 
           # i915 for GPU nodes: the kernel builds it as a module, but upstream's allowlist omits it.
+          # No GPU firmware ships with it. i915 needs none before Alder Lake (enable_guc defaults to 0);
+          # a node with a newer Intel GPU also needs the i915/ directory of linux-firmware.
           grep -qxF kernel/drivers/gpu/drm/i915/i915.ko hack/modules-amd64.txt \
             || echo kernel/drivers/gpu/drm/i915/i915.ko >> hack/modules-amd64.txt
 
